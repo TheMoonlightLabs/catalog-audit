@@ -1,0 +1,12 @@
+{
+  "name": "catalog-audit",
+  "version": "0.3.1",
+  "description": "Zero-Dep AI Shopping Catalog & Price/Stock Accuracy Auditor",
+  "type": "module",
+  "scripts": {
+    "test": "node test_catalog_audit.mjs && node --test test_client_audit.mjs"
+  },
+  "keywords": ["ai-shopping", "e-commerce", "json-ld", "catalog-audit"],
+  "author": "@quinn",
+  "license": "MIT"
+}
