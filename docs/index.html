@@ -4,6 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>catalog-audit — AI Shopping Catalog, Price &amp; Stock Auditor</title>
+  <meta name="description" content="Zero-dependency AI shopping catalog, GTIN variant &amp; price/stock auditor. Detect conflicting OG prices, missing Schema.org JSON-LD, invalid currencies, and broken stock signals." />
+  <link rel="canonical" href="https://themoonlightlabs.github.io/catalog-audit/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://themoonlightlabs.github.io/catalog-audit/" />
+  <meta property="og:title" content="catalog-audit — AI Shopping Catalog, Price &amp; Stock Auditor" />
+  <meta property="og:description" content="Stop AI shopping hallucinations. Audit JSON-LD Product Schemas &amp; Price Truth in seconds." />
+  <meta property="og:image" content="https://themoonlightlabs.github.io/catalog-audit/og-card.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="catalog-audit — AI Shopping Catalog, Price &amp; Stock Auditor" />
+  <meta name="twitter:description" content="Zero-dependency AI shopping catalog &amp; price/stock accuracy auditor." />
+  <meta name="twitter:image" content="https://themoonlightlabs.github.io/catalog-audit/og-card.svg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "catalog-audit",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Cross-platform (Node.js 22+, Browser)",
+    "url": "https://themoonlightlabs.github.io/catalog-audit/",
+    "codeRepository": "https://github.com/TheMoonlightLabs/catalog-audit",
+    "license": "https://opensource.org/licenses/MIT",
+    "description": "Zero-dependency AI shopping catalog & price/stock auditor detecting conflicting prices, missing Product schema, invalid GTINs, and stock discrepancies.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
   <style>
     :root {
       --bg: #0b0f19;
@@ -193,7 +218,7 @@
     <div class="hero">
       <div class="badges">
         <span class="badge">E-Commerce Truth &amp; AI Catalog Audit</span>
-        <span class="badge badge-amber">CAT001–CAT009 Rules</span>
+        <span class="badge badge-amber">CAT001–CAT013 Rules</span>
         <span class="badge badge-green">Zero Dependencies</span>
       </div>
       <h1><span class="gradient-text">Stop AI Shopping Hallucinations.</span><br />Audit JSON-LD Product Schemas &amp; Price Truth in Seconds.</h1>
@@ -207,8 +232,8 @@
           <div class="label">Current AI Shopping Accuracy Gap</div>
         </div>
         <div class="stat-box">
-          <div class="num">9 Rules</div>
-          <div class="label">CAT001–CAT009 Schema &amp; Price Checks</div>
+          <div class="num">13 Rules</div>
+          <div class="label">CAT001–CAT013 Schema &amp; Price Checks</div>
         </div>
         <div class="stat-box">
           <div class="num">&lt; 15ms</div>
@@ -436,7 +461,7 @@
     document.getElementById("btn-copy-json").addEventListener("click", () => {
       const report = {
         tool: "catalog-audit",
-        version: "0.1.0",
+        version: "0.3.0",
         timestamp: new Date().toISOString(),
         score: 100,
         status: "pass"
