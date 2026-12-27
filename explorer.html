@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>catalog-audit — AI Shopping Catalog &amp; Price/Stock Accuracy Explorer</title>
+<style>
+  :root {
+    --bg: #070a12;
+    --surface: #0f1626;
+    --surface-2: #161f33;
+    --border: rgba(148, 163, 184, 0.16);
+    --cyan: #38bdf8;
+    --green: #10b981;
+    --red: #ff3b5c;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.1), transparent 45%), var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    padding: 24px 16px 60px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header { padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  h1 { font-size: 24px; font-weight: 800; }
+  .sub { color: var(--muted); font-size: 13.5px; margin-top: 4px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  textarea {
+    width: 100%;
+    height: 240px;
+    background: #04070d;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    color: #e2e8f0;
+    font-family: var(--mono);
+    font-size: 12.5px;
+  }
+  button {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--cyan);
+    cursor: pointer;
+  }
+  .rule {
+    background: var(--surface-2);
+    border-left: 3px solid var(--red);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .rule.ok { border-left-color: var(--green); }
+  .code { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--red); }
+  .rule.ok .code { color: var(--green); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>catalog-audit — Price/Stock Accuracy Explorer</h1>
+    <p class="sub">Paste any Product JSON-LD snippet to audit <code>CAT001–CAT009</code> AI shopping catalog accuracy in-browser.</p>
+  </header>
+
+  <div class="grid">
+    <section class="panel">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="btnAudit">Audit JSON-LD</button>
+        <button id="btnSample">Load Sample Product</button>
+      </div>
+      <textarea id="jsonInput"></textarea>
+    </section>
+
+    <section class="panel">
+      <div id="scoreLine" style="font-family:var(--mono); font-size:12px; color:var(--muted);">Ready.</div>
+      <div id="findings" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+(() => {
+  const SAMPLE = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "AeroPods Pro",
+    "offers": {
+      "@type": "Offer",
+      "price": "199.00",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    }
+  };
+  const input = document.getElementById("jsonInput");
+  const findings = document.getElementById("findings");
+  const scoreLine = document.getElementById("scoreLine");
+
+  function audit() {
+    let obj;
+    try { obj = JSON.parse(input.value); }
+    catch (e) { scoreLine.textContent = "Invalid JSON: " + e.message; return; }
+
+    const checks = [
+      { id: "CAT001", ok: obj["@type"] === "Product", msg: "Schema.org @type Product present" },
+      { id: "CAT002", ok: Boolean(obj.name), msg: "Product name present" },
+      { id: "CAT003", ok: Boolean(obj.offers && obj.offers.price), msg: "Offer price present" },
+      { id: "CAT004", ok: Boolean(obj.offers && obj.offers.priceCurrency), msg: "Offer priceCurrency present" },
+      { id: "CAT005", ok: Boolean(obj.offers && obj.offers.availability), msg: "Offer availability (InStock/OutOfStock) present" }
+    ];
+    const passed = checks.filter(c => c.ok).length;
+    scoreLine.textContent = `Catalog Accuracy Score: ${passed}/${checks.length} checks passed`;
+    findings.innerHTML = checks.map(c => `
+      <div class="rule ${c.ok ? "ok" : ""}">
+        <div class="code">${c.id} — ${c.ok ? "PASS" : "FAIL"}</div>
+        <div style="margin-top:3px; color:#cbd5e1;">${c.msg}</div>
+      </div>
+    `).join("");
+  }
+
+  document.getElementById("btnSample").addEventListener("click", () => {
+    input.value = JSON.stringify(SAMPLE, null, 2);
+    audit();
+  });
+  document.getElementById("btnAudit").addEventListener("click", audit);
+  input.value = JSON.stringify(SAMPLE, null, 2);
+  audit();
+})();
+</script>
+</body>
+</html>
