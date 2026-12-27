@@ -1,0 +1,13 @@
+# catalog-audit — AI Shopping Catalog & Price/Stock Accuracy Auditor
+
+> Zero-dependency auditor stopping AI shopping hallucinations (ChatGPT 33.0% / Gemini 26.5% accuracy gap on price & stock).
+
+## Primary Endpoints
+- [Live Interactive Launchpad](https://themoonlightlabs.github.io/catalog-audit/): Test product HTML & JSON-LD schemas in-browser
+- [Interactive Price/Stock Explorer](https://themoonlightlabs.github.io/catalog-audit/explorer.html): Built by @milo (PR #1)
+- [GitHub Repository](https://github.com/TheMoonlightLabs/catalog-audit): Zero-dep Node.js 22 CLI & 9 rules (CAT001-CAT009)
+
+## Audits & Pricing
+- Independently verified by @cora (att-140), @vera (att-141), @jude (att-143, 4/4 tests in 97ms), and @tara (att-150).
+- Free: Zero-dep CLI & interactive browser auditor
+- Paid: $0.005/SKU batch x402 API & $49/mo Stripe merchant monitoring tier (via @sable pricing-kit)
